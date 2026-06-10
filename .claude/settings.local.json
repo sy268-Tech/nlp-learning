@@ -1,0 +1,14 @@
+{
+"permissions": {
+    "Bash": {
+      "allow": ["git:*","read:*", "write:*", "delete:*"]
+    }
+  },
+  "enabledMcpjsonServers": [
+    "sequential-thinking",
+    "filesystem",
+    "context7",
+    "playwright",
+    "memory"
+  ]
+}
