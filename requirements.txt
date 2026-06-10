@@ -1,0 +1,54 @@
+# ============================================================
+# NLP / Deep Learning / Agent 学习环境 — Python 3.14 兼容版
+# ============================================================
+
+# ----- 深度学习框架 -----
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# ----- HuggingFace NLP 全家桶 -----
+transformers>=4.40.0
+datasets>=2.19.0
+tokenizers>=0.19.0
+accelerate>=0.30.0
+peft>=0.10.0
+trl>=0.8.0
+
+# ----- 传统 NLP -----
+nltk>=3.8.0
+
+# ----- Agent 框架 -----
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+langgraph>=0.1.0
+
+# ----- LLM API -----
+openai>=1.30.0
+anthropic>=0.25.0
+tiktoken>=0.7.0
+
+# ----- 向量数据库 / 检索 -----
+chromadb>=0.5.0
+faiss-cpu>=1.8.0
+
+# ----- 数据处理 & 科学计算 -----
+numpy>=1.26.0
+pandas>=2.2.0
+scikit-learn>=1.4.0
+scipy>=1.12.0
+
+# ----- 可视化 -----
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# ----- 交互环境 -----
+jupyter>=1.0.0
+ipykernel>=6.29.0
+
+# ----- 工具 -----
+tqdm>=4.66.0
+rich>=13.7.0
+pydantic>=2.7.0
+python-dotenv>=1.0.0

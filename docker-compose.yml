@@ -1,0 +1,35 @@
+# MiniGPT Docker Compose
+# 用法:
+#   docker-compose up -d
+#   curl http://localhost:8000/health
+
+version: "3.8"
+
+services:
+  minigpt-api:
+    build: .
+    container_name: minigpt-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # 挂载模型数据和 checkpoint
+      - ./mini-gpt/data:/app/mini-gpt/data
+      - ./mini-gpt/mini-gpt-best.pt:/app/mini-gpt/mini-gpt-best.pt:ro
+      - ./mini-gpt/mini-gpt-final.pt:/app/mini-gpt/mini-gpt-final.pt:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    command: python server/main.py --host 0.0.0.0 --port 8000
+
+  # 可选: Gradio GUI
+  minigpt-gui:
+    build: .
+    container_name: minigpt-gui
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./mini-gpt/data:/app/mini-gpt/data
+      - ./mini-gpt/mini-gpt-best.pt:/app/mini-gpt/mini-gpt-best.pt:ro
+    profiles:
+      - gui  # 不使用默认启动，需要时: docker-compose --profile gui up
+    command: python gui.py
